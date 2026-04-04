@@ -1,9 +1,11 @@
 import { Post } from '@/lib/api';
 import { formatISO } from 'date-fns';
 
-export type Props = { post: Post };
+export interface PostDateProps {
+  post: Post;
+};
 
-export function PostDate({ post }: Props) {
+export function PostDate({ post }: PostDateProps) {
   return (
     <time dateTime={post.date}>
       {formatISO(post.date, { representation: 'date' })}

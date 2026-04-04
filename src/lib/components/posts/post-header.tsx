@@ -3,9 +3,11 @@ import { Separator } from '@/lib/components';
 
 import { PostDate } from './post-date';
 
-export type Props = { post: Post };
+export interface PostHeaderProps {
+  post: Post;
+};
 
-export function PostHeader({ post }: Props) {
+export function PostHeader({ post }: PostHeaderProps) {
   return (
     <header className='post-header rounded-lg drop-shadow-lg'>
       <div className='skew-forward text-center'>

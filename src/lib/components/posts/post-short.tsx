@@ -3,12 +3,14 @@ import { Post } from '@/lib/api/posts.api';
 
 import { PostDate } from './post-date';
 
-export type Props = { post: Post };
+export interface ShortPostProps {
+  post: Post;
+};
 
-export async function ShortPost({ post }: Props) {
+export async function ShortPost({ post }: ShortPostProps) {
   return (
     <article className={post.class_list.join(' ')} id={`post-${post.id}`}>
-      <header className='text-center'>
+      <header>
         <Link href={`/posts/${post.slug}`}>
           <h1
             className='font-bold text-3xl'

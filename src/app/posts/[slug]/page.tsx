@@ -3,11 +3,11 @@ import { Post, SiteMeta, Tag, fetchSiteMeta, findPost, queryTags } from '@/lib/a
 import { PostArticle } from '@/lib/components/posts';
 import { notFound } from 'next/navigation';
 
-interface Props {
+export interface PostPageProps {
   params: Promise<{ slug: string; }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post: Post | undefined = await findPost(slug);
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function PostPage({ params }: Props) {
+export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post: Post | undefined = await findPost(slug);
 

@@ -3,7 +3,9 @@ import { parse } from 'node-html-parser';
 
 import '@/styles/post-body.css';
 
-export type Props = { post: Post };
+export interface PostBodyProps {
+  post: Post;
+};
 
 /**
  * Strip <br/> tags rendered inside <figure>.
@@ -26,10 +28,10 @@ export function renderContent(content: string): string {
   return repalceArchiveLinks(stripFigureBreaks(content));
 }
 
-export function PostBody({ post }: Props) {
+export function PostBody({ post }: PostBodyProps) {
   return (
     <main
-      className='clear-both overflow-auto text-lg'
+      className='clear-both overflow-auto text-lg py-4'
       dangerouslySetInnerHTML={{ __html: renderContent(post.content.rendered) }}
     />
   );

@@ -2,9 +2,11 @@ import Image from 'next/image';
 import { User, Post, fetchUser } from '@/lib/api';
 import { Separator } from '@/lib/components';
 
-export type Props = { post: Post };
+export interface PostFooterProps {
+  post: Post;
+};
 
-export async function PostFooter({ post }: Props) {
+export async function PostFooter({ post }: PostFooterProps) {
   const user: User | undefined = await fetchUser(post.author);
 
   if (!user) {
