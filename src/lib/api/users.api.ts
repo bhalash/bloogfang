@@ -7,14 +7,17 @@
 export interface User {
   id: number;
   name: string;
-  description: string;
   url: string;
-
+  description: string;
+  link: string;
+  slug: string;
   avatar_urls: {
     24: string;
     48: string;
     96: string;
   };
+  meta: unknown[];
+  _links: Record<string, unknown>;
 }
 
 const endpoint = `${process.env.BLOG_URL!}/wp/v2`;

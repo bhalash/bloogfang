@@ -9,11 +9,13 @@ import { Query, toParams } from './query.util';
 export interface Tag {
   id: number;
   count: number;
+  description: string;
   link: string;
   name: string;
   slug: string;
-  taxonomy: 'tag';
+  taxonomy: string;
   meta: unknown[];
+  _links: Record<string, unknown>;
 }
 
 export interface TagQuery extends Query {}

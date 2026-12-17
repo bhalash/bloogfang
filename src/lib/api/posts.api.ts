@@ -11,31 +11,40 @@ const endpoint = `${process.env.BLOG_URL!}/wp/v2`;
 
 export interface Post {
   id: number;
-  slug: string;
   date: string;
+  date_gmt: string;
+  guid: {
+    rendered: string;
+  };
   modified: string;
-  author: number; // id of user
+  modified_gmt: string;
+  slug: string;
+  status: string;
+  type: string;
   link: string;
-  class_list: string[]; // seems like tags rendered as classes
-  categories: number[]; // ids of tags
-  tags: number[]; // ids of tags
-
-  comment_status: string; // 'open' - enum
-  ping_status: string; // 'open' - enum
-
   title: {
     rendered: string;
   };
-
   content: {
     rendered: string;
     protected: boolean;
   };
-
   excerpt: {
     rendered: string;
     protected: boolean;
   };
+  author: number; // id of user
+  featured_media: number; // id of media
+  comment_status: 'open' | 'closed';
+  ping_status: 'open' | 'closed';
+  sticky: boolean;
+  template: string;
+  format: string;
+  meta: Record<string, unknown>;
+  categories: number[]; // ids of categories
+  tags: number[]; // ids of tags
+  class_list: string[]; // seems like tags rendered as classes
+  _links: Record<string, unknown>;
 }
 
 export interface PostQuery extends Query {}
