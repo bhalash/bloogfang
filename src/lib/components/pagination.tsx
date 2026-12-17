@@ -2,11 +2,12 @@ import Link from 'next/link';
 
 import '@/styles/pagination.css';
 
-interface Props {
+export interface PaginationProps {
   page?: number;
 }
 
-export function Pagination({ page = 1 }: Props) {
+export function Pagination(props: PaginationProps) {
+  const page = Number(props.page || 0);
   const previousPage = Math.min(page - 1, 2);
   const nextPage = page + 1;
 

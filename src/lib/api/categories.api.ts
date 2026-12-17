@@ -6,6 +6,7 @@ import { Query, toParams } from './query.util';
  * @see https://developer.wordpress.org/rest-api/reference/categories/
  */
 
+// TODO(mark 2026-12-17): populate from https://developer.wordpress.org/rest-api/reference/categories/
 export interface Category {
   id: number;
   count: number;
